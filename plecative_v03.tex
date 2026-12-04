@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Ee}{\mathcal E}
+\newcommand{\R}{\mathbb R}
+\title{Plecative Arithmetic: Cyclic Orientation, Deferred Cancellation, and the Dynamics of Three-Sign Numbers}
+\author{Hrishiman Arya}
+\date{December 4, 2026 \\ \small Exploratory manuscript -- version 0.3 (not peer reviewed)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine a three-orientation arithmetic with cyclic multiplication and magnitude-based binary cancellation. Addition is commutative and distributive with respect to multiplication but is non-associative. An associative extension by nonnegative triples with cyclic convolution permits deferred cancellation via a nonlinear reduction map. We quantify the associativity defect, characterize optimal cancellation under subdivision, establish observational distinguishability of extended states, and derive finite-time reduced-zero behavior under repeated mixed multiplication using a Fourier invariant. Reduced polynomial equations can have intervals of solutions; their solution sets admit a finite description by real polynomial inequalities. We briefly discuss higher-orientation systems. This is an exploratory synthesis of established mathematical structures, without a claim of priority for the constituent constructions or results.
+\end{abstract}
+\section{Motivation and definitions}
+We investigate a three-sign arithmetic, called plecative arithmetic, in which the signs $+, -, |$ represent three orientations rather than an extension of the real field. Related constructions include metric-tree averaging \cite{basrak}, sticky barycenters \cite{hotz}, and a distinct three-sign hyperaddition model \cite{kim}. The latter retains conventional real arithmetic, unlike the present construction.
+
+Let $\Pp=\{0\}\cup\{r\rho^k:r>0,\ k\in\mathbb Z/3\mathbb Z\}$, with $\rho^0=1$ and $\rho^3=1$. The notation $r\rho,r\rho^2$ corresponds to $-r,|r$, respectively. These signs are not ordinary real negation. Write $|x|$ for magnitude (not orientation). Define multiplication by $(a\rho^i)(b\rho^j)=ab\rho^{i+j}$, with zero absorbing. Define $0\oplus x=x\oplus0=x$ and
+\[
+a\rho^i\oplus b\rho^j=\begin{cases}(a+b)\rho^i&i=j,\\(a-b)\rho^i&i\ne j,\ a>b,\\(b-a)\rho^j&i\ne j,\ b>a,\\0&i\ne j,\ a=b.\end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+\draw[->,thick] (0,0)--(2.6,0) node[right] {$+$};
+\draw[->,thick] (0,0)--(120:2.6) node[above] {$-$};
+\draw[->,thick] (0,0)--(240:2.6) node[below] {$|$};
+\fill (0,0) circle(2pt) node[below right] {$0$};
+\foreach \a in {0,120,240}{\foreach \r in {0.65,1.3,1.95}{\fill (\a:\r) circle(1.5pt);}}
+\end{tikzpicture}
+
+\small Figure 1. Three rays joined at the origin. Angles encode multiplication; distances follow the rays.
+\end{center}
+\section{Pure arithmetic}
+The nonzero multiplicative group is $\R_{>0}\times C_3$, with identity $1$ and inverse $(r\rho^k)^{-1}=r^{-1}\rho^{-k}$. Addition is commutative. Multiplication distributes over binary addition because it scales both magnitudes equally and permutes orientations, preserving every case in the definition. Every nonzero element has two additive inverses, so associativity is impossible: $(1\oplus\rho)\oplus\rho^2=\rho^2$ but $1\oplus(\rho\oplus\rho^2)=1$.
+
+For integer $m>0$, the equation $x^m=r\rho^j$ reduces to magnitude $r^{1/m}$ and congruence $mk=j\pmod 3$. Thus if $3\nmid m$, there is one root; otherwise there are three roots for $j=0$ and none for $j\ne0$. Zero has only the root zero. The natural path metric is $d(a\rho^i,b\rho^j)=|a-b|$ for equal orientations and $a+b$ otherwise. This is a complete metric tripod: a Cauchy sequence either converges to zero or eventually lies on a single ray and converges there.
+\begin{theorem}[Associativity defect]
+For nonzero $x,y,z$ of distinct orientations and magnitudes $a,b,c$, respectively,
+\[
+d((x\oplus y)\oplus z,x\oplus(y\oplus z))=2\max(0,\min(a,b,c,a+c-b)).
+\]
+If at most two orientations occur, or any operand is zero, the defect vanishes.
+\end{theorem}
+\begin{proof}
+Two rays carry ordinary real addition after identifying them with opposite half-lines. For three distinct rays, swapping the outer operands preserves the distance, so assume $a\ge c$. If $b\ge a+c$, both evaluations leave $b-a-c$ on the middle ray. If $a\ge b+c$, the first evaluation leaves $a-b-c$ on the first ray. When $b\ge c$, the second leaves $a-b+c$, giving distance $2c$; when $b<c$, it leaves $a-c+b$, giving $2b$. In the remaining case $|a-c|<b<a+c$, the strict triangle inequalities hold; the outputs are on the outer rays with magnitudes $c-|a-b|$ and $a-|b-c|$. Their sum is $2\min(a,b,c,a+c-b)$, as follows by splitting into $b\le c$, $c\le b\le a$, and $a\le b$. Boundary equalities follow by continuity of binary addition in the path metric (or direct substitution).
+\end{proof}
+Consequently, for distinct nonzero orientations, associativity holds exactly when the middle magnitude dominates the two outer magnitudes combined. A fixed evaluation order resolves ambiguity but does not make the operation associative.
+\section{Associative extension and reduction}
+Let $\Ee=\R_{\ge0}^3$. For $X=(a,b,c)$ and $Y=(d,e,f)$ define componentwise addition and cyclic convolution
+\[
+XY=(ad+bf+ce,\ ae+bd+cf,\ af+be+cd).
+\]
+This is the usual commutative group semiring $\R_{\ge0}[C_3]$: associativity follows from regrouping the finite sum of products indexed by orientation, and distributivity follows from real distributivity. Its identity is $(1,0,0)$. Embed $r\rho^k$ as $r e_k$ (the $k$th coordinate vector), and zero as the zero triple, via $I$.
+
+For $T=\sum_k X_k$, define $R(X)=0$ when $2\max X_k\le T$; otherwise set $R(X)=(2X_k-T)\rho^k$ at the unique dominant coordinate. Direct substitution gives
+\[
+R(I(x))=x,\quad R(I(x)+I(y))=x\oplus y,\quad I(xy)=I(x)I(y).
+\]
+Reduction is not a semiring homomorphism. For example, $(3,2,0)^2=(9,12,4)$ reduces to zero whereas the square of its reduced value is one. We distinguish sequential evaluation (reduce after each binary addition), deferred evaluation (reduce a whole expression only at the end), and explicit intermediate reduction (a deliberate operation, not implicit in ordinary parentheses in $\Ee$).
+\begin{proposition}[Optimal cancellation]
+For a collection of pure operands with orientation totals $S_k$ and total $T$, the magnitude of every sequential result is at least $L=\max(0,2\max S_k-T)$. If operands can be subdivided along their own rays, $L$ is attainable with the same orientation as $R(S)$ when $L>0$.
+\end{proposition}
+\begin{proof}
+Every cancellation removes equal magnitude from two different orientations, so a dominant orientation cannot lose more than the total available on the other two. If there is a dominant orientation, cancel each weaker orientation against it. Otherwise split magnitudes into pairs using cancellation amounts $(S_i+S_j-S_k)/2$ for each pair $i,j$ and remaining index $k$. All are nonnegative by the triangle inequalities, and their sums at each orientation equal its total. Cancel each pair and combine the zeros.
+\end{proof}
+For indivisible operands the bound need not be attained: three distinct unit orientations always leave one unit. More generally, all fixed-order binary outcomes can be computed by interval dynamic programming: for an interval $[i,j]$, take the union of $u\oplus v$ over all splits $i\le k<j$ and outcomes $u,v$ of the two subintervals. Singletons initialize the recursion. For arbitrary permutation, use subsets instead of intervals, splitting into nonempty complementary subsets. Induction on leaf count proves completeness. These are finite exact algorithms, not claims of polynomial runtime.
+\section{Cancellation geometry and information}
+For $T>0$, let $p=X/T$. The normalized state space is the standard two-dimensional simplex. Its central triangle, bounded by $p_k=1/2$, is the reduced-zero region. The three remaining corner triangles correspond to the orientations; all four have equal area. Thus a uniform area sample has probability $1/4$ of reducing to zero (and $1/4$ for each orientation).
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\coordinate (A) at (90:1.7);\coordinate (B) at (210:1.7);\coordinate (C) at (330:1.7);
+\coordinate (D) at (barycentric cs:A=1,B=1);\coordinate (E) at (barycentric cs:B=1,C=1);\coordinate (F) at (barycentric cs:C=1,A=1);
+\fill[gray!25] (D)--(E)--(F)--cycle;\draw (A)--(B)--(C)--cycle;\draw (D)--(E)--(F)--cycle;
+\node[above] at (A) {$+$};\node[left] at (B) {$-$};\node[right] at (C) {$|$};\node at (0,-.1) {$R=0$};
+\end{tikzpicture}
+
+\small Figure 2. Normalized states and the central cancellation region.
+\end{center}
+The reduction also equals $T$ times the radial magnitude of the Fr\'echet mean of unit points on the three rays with weights $p_k$. Indeed on ray $k$ at radius $r\ge0$, the weighted squared distance is $r^2+2r(1-2p_k)+1$, minimized at $\max(0,2p_k-1)$. This relates reduction directly to established tripod barycenter geometry \cite{hotz,basrak}.
+\begin{theorem}[Observational distinguishability]
+If $R(X+W)=R(Y+W)$ for every $W\in\Ee$, then $X=Y$.
+\end{theorem}
+\begin{proof}
+For sufficiently large $h$, $R(X+he_k)=(h-t_k)\rho^k$, where $t_k=T-2X_k$. The same probes determine the three $t_k$ for $Y$. Since $T=\sum_k t_k$, each $X_k=(T-t_k)/2$ is recovered uniquely.
+\end{proof}
+In particular, equality of reduced values is not a congruence for addition. No equivalence relation contained in reduced equality and compatible with every additive translation can identify distinct extended states. This is a distinguishability statement, not a dimension-minimality claim.
+
+The reduced-zero cone $K=\{X:2X_k\le T\ \forall k\}$ is closed under addition and under multiplication by any extended state: convolution is a nonnegative sum of rotated copies of $X$. Hence $K$ is a semiring ideal. For $X\in K$, the smallest one-ray perturbation magnitude reaching a dominance boundary is $T-2\max X_k$; a strictly larger perturbation on a maximizing ray leaves the cone.
+\section{Multiplication dynamics}
+Let $\omega=e^{2\pi i/3}$, $Z(X)=a+b\omega+c\omega^2$, and for $T>0$ let $q=|Z|/T$. Both $Z$ and $T$ are multiplicative by convolution, so $q(XY)=q(X)q(Y)$. The triangle inequality is strict when two distinct orientations have positive weight, giving $q<1$ for mixed states.
+\begin{theorem}[Finite-time reduced cancellation]
+Every nonzero mixed state $X$ has a finite least integer $N\ge1$ such that $R(X^n)=0$ for all $n\ge N$. For $0<q<1$, writing $Z/T=qe^{i\theta}$, this integer is the first $n\ge1$ satisfying
+\[
+q^n\max_{k=0,1,2}\cos(n\theta-2\pi k/3)\le\tfrac14.
+\]
+Moreover,
+\[
+\left\lceil\frac{\log(1/2)}{\log q}\right\rceil\le N\le
+\left\lceil\frac{\log(1/4)}{\log q}\right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+Inverse discrete Fourier transformation gives $p_k(n)=(1+2q^n\cos(n\theta-2\pi k/3))/3$. The condition $p_k(n)\le1/2$ for every $k$ is the displayed criterion. The maximum cosine lies in $[1/2,1]$, yielding the bounds. Once zero reduction occurs it persists by the ideal property. If $q=0$, the state is uniform and $N=1$. Pure states have $q=1$ and never reduce to zero under powers.
+\end{proof}
+For $X=(9,1,0)$, exact integer convolution gives first reduced zero at $n=8$, where $X^8=(46355733,38723094,14921173)$. This is a finite threshold for the observable reduction, not vanishing of the internal state. The Fourier mixing mechanism is standard finite cyclic convolution.
+
+A second invariant, $D(X)=|R(X)|/T$, satisfies $D(XY)\le\min(D(X),D(Y))$ for nonzero states: each coordinate of normalized convolution is a convex combination of coordinates of either factor, hence its maximum cannot exceed either input maximum.
+\section{Reduced polynomial equations}
+A polynomial with coefficients in $\Ee$ is evaluated using its associative semiring operations, then reduced once. A reduced root is a pure $x$ satisfying $R(P(I(x)))=0$, not necessarily $P(I(x))=0$.
+\begin{theorem}[Finite root description]
+On each open ray the reduced roots of a polynomial of degree $d$ form a finite union of intervals and isolated points, with at most $3d$ candidate finite positive boundary points.
+\end{theorem}
+\begin{proof}
+On ray $k$, evaluation gives three nonnegative-coefficient real polynomials $A(r),B(r),C(r)$ of degree at most $d$. Reduction vanishes precisely when $A-B-C\le0$, $B-A-C\le0$, and $C-A-B\le0$. Omit identically zero constraints. The remaining polynomials have at most $3d$ distinct positive zeros in total. Between consecutive zeros all signs are constant; check those intervals and the zeros separately. Check the origin separately as well.
+\end{proof}
+For $P(x)=1+x+x^2$ on either nonpositive orientation the coordinate magnitudes are $1,r,r^2$ in some order. The inequalities are equivalent to $1/\varphi\le r\le\varphi$, where $\varphi=(1+\sqrt5)/2$. There are no positive-ray roots. Thus even a quadratic can have infinitely many reduced roots. The two sequential parenthesizations yield only the upper or lower endpoint on each ray, respectively. Indeed the first requires $|r^2-r|=1$ and the second requires $r^2=1-r$ with $r<1$; the remaining case $r\ge1$ cannot solve $r^2=r-1$.
+\section{Verification and outlook}
+The accompanying Python script uses exact integer arithmetic and rational squared coherence. It checks 15,625 ordered pure triples (magnitudes 1 through 8 on each ray, plus zero) for distributivity, multiplicative associativity and the defect formula; and 15,625 ordered extended pairs with coordinates 0 through 4 for zero absorption, coherence and disturbance recovery. All assertions pass. These tests are finite sanity checks, not substitutes for the proofs.
+
+For $m$ orientations one can use $\R_{\ge0}[C_m]$ and the same majority reduction $\max(0,2\max X_k-T)$. The pure two-orientation case recovers ordinary real arithmetic. The finite-time cancellation theorem needs additional hypotheses for composite $m$: e.g., support on two opposite orientations of $C_4$ with unequal masses never attains exact balance in finite powers. More general support, sharp polynomial component counts, computational complexity of indivisible evaluation orders, and calculus on the tripod remain directions for further study.
+\paragraph{Acknowledgments and disclosure.} Generative AI assisted with mathematical formalization, proof development, a preliminary literature search, computational verification, and manuscript preparation. The author retains responsibility for the content. This exploratory manuscript has not undergone independent peer review. Neither originality nor priority for the construction or individual results has been established.
+\begin{thebibliography}{9}
+\bibitem{basrak} B. Basrak, Limit theorems for the inductive mean on metric trees, \emph{Journal of Applied Probability} 47 (2010), 1136--1149. \url{https://doi.org/10.1239/jap/1294170525}.
+\bibitem{hotz} T. Hotz et al., Sticky central limit theorems on open books, \emph{Annals of Applied Probability} 23 (2013), 2238--2258. \url{https://arxiv.org/abs/1202.4267}.
+\bibitem{kim} J. Kim, Three-sign cancellation hypernumber systems and associator curvature, preprint (2026). \url{https://arxiv.org/abs/2602.21207}.
+\end{thebibliography}
+\end{document}

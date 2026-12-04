@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this exploratory manuscript when referencing this work."
+title: "Plecative Arithmetic: Cyclic Orientation, Deferred Cancellation, and the Dynamics of Three-Sign Numbers"
+authors:
+  - family-names: Arya
+    given-names: Hrishiman
+version: "0.3"
+date-released: 2026-12-04
+type: software
+repository-code: "https://github.com/hrishiman-dev/plecative-arithmetic"
+preferred-citation:
+  type: unpublished
+  title: "Plecative Arithmetic: Cyclic Orientation, Deferred Cancellation, and the Dynamics of Three-Sign Numbers"
+  authors:
+    - family-names: Arya
+      given-names: Hrishiman
+  year: 2026
+  version: "0.3"
+  url: "https://github.com/hrishiman-dev/plecative-arithmetic"
